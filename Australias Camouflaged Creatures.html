@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Australia's Camouflaged Creatures | IELTS Reading &amp; Vocabulary</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #ffffff;
+        color: #000000;
+        font-size: 15px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #c1c1c1; }
+    ::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+
+    /* ---------- TOP BAR ---------- */
+    .topbar {
+        flex: 0 0 auto;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        background: #ffffff;
+        border-bottom: 1px solid #d0d0d0;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 18px; }
+    .logo { font-weight: 700; font-size: 22px; letter-spacing: 1px; color: #d4002a; }
+    .candidate { font-size: 14px; color: #333; }
+    .candidate a { color: #0b57d0; font-weight: 700; text-decoration: none; }
+    .candidate a:hover { text-decoration: underline; }
+
+    .topbar-right { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+    .score { font-weight: 700; border: 1px solid #000; padding: 3px 10px; }
+    .btn-reset {
+        font-family: inherit; font-size: 13px;
+        background: #fff; border: 1px solid #767676; padding: 4px 12px; cursor: pointer;
+    }
+    .btn-reset:hover { background: #f0f0f0; }
+
+    /* ---------- PART BAR ---------- */
+    .part-bar {
+        flex: 0 0 auto;
+        background: #f1f2ec;
+        border-bottom: 1px solid #d0d0d0;
+        padding: 10px 20px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .part-bar strong { font-size: 15px; }
+
+    /* ---------- MAIN SPLIT ---------- */
+    .dashboard { flex: 1 1 auto; display: flex; min-height: 0; }
+    .reading-panel { width: 50%; overflow-y: auto; padding: 24px 32px 40px; background: #ffffff; }
+    .divider {
+        flex: 0 0 8px;
+        background: #e5e5e5;
+        border-left: 1px solid #d0d0d0;
+        border-right: 1px solid #d0d0d0;
+    }
+    .quiz-panel { width: 50%; overflow-y: auto; padding: 24px 32px 40px; background: #ffffff; }
+
+    .reading-panel h1 { font-size: 20px; font-weight: 700; text-align: center; margin-bottom: 20px; }
+    .reading-panel p { font-size: 15px; line-height: 1.7; margin-bottom: 16px; text-align: left; }
+
+    /* ---------- QUESTIONS ---------- */
+    .q-block { margin-bottom: 36px; }
+    .q-block h2 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .q-instr { font-size: 15px; line-height: 1.6; margin-bottom: 14px; }
+    .q-instr p { margin-bottom: 4px; }
+
+    .notes-box {
+        border: 1px solid #000;
+        padding: 18px 22px;
+        line-height: 2.3;
+        font-size: 15px;
+    }
+    .notes-box h3 { font-size: 16px; font-weight: 700; text-align: center; margin-bottom: 6px; }
+
+    .gap {
+        display: inline-block;
+        width: 110px;
+        height: 26px;
+        padding: 0 4px;
+        margin: 0 3px;
+        border: 1px solid #767676;
+        border-radius: 0;
+        font-family: inherit;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+        background: #fff;
+        color: #000;
+    }
+    .gap::placeholder { color: #000; font-weight: 700; }
+    .gap:focus { outline: 2px solid #0b57d0; outline-offset: 0; border-color: #0b57d0; }
+    .gap:disabled { color: #000; background: #fff; }
+    .gap.correct { border: 2px solid #1e8e3e; background: #e9f6ec; }
+    .gap.wrong { border: 2px solid #d4002a; background: #fdecee; }
+
+    /* ---------- GIẢI THÍCH TIẾNG VIỆT ---------- */
+    .exp {
+        display: none;
+        margin-top: 10px;
+        border: 1px solid #d0d0d0;
+        border-left: 4px solid #767676;
+        background: #fafafa;
+        padding: 10px 14px;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    .exp.show { display: block; }
+    .exp.ok { border-left-color: #1e8e3e; }
+    .exp.bad { border-left-color: #d4002a; }
+    .exp .verdict { font-weight: 700; margin-bottom: 6px; }
+    .exp.ok .verdict { color: #1e8e3e; }
+    .exp.bad .verdict { color: #d4002a; }
+    .exp p { margin-bottom: 4px; }
+    .exp .quote {
+        font-style: italic;
+        background: #fff;
+        border: 1px dashed #c8c8c8;
+        padding: 6px 10px;
+        margin: 6px 0;
+    }
+    .exp .tip { color: #6b4e00; background: #fff8e1; padding: 4px 8px; margin-top: 6px; }
+
+    .summary {
+        display: none;
+        border: 2px solid #000;
+        padding: 12px 16px;
+        margin-bottom: 24px;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+    .summary.show { display: block; }
+
+    /* ---------- BOTTOM NAV ---------- */
+    .navbar {
+        flex: 0 0 auto;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 20px;
+        border-top: 1px solid #d0d0d0;
+        background: #ffffff;
+    }
+    .nav-part { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-part > span { font-weight: 700; margin-right: 8px; font-size: 14px; }
+    .nav-num {
+        width: 28px; height: 28px;
+        font-family: inherit; font-size: 13px;
+        border: 1px solid #767676; background: #fff; cursor: pointer;
+    }
+    .nav-num:hover { border-color: #000; }
+    .nav-num.answered { background: #e5e5e5; border-color: #333; font-weight: 700; }
+    .nav-num.correct { background: #1e8e3e; border-color: #1e8e3e; color: #fff; }
+    .nav-num.wrong { background: #d4002a; border-color: #d4002a; color: #fff; }
+
+    .btn-submit {
+        font-family: inherit; font-size: 14px; font-weight: 700;
+        background: #000; color: #fff; border: 1px solid #000;
+        padding: 8px 18px; cursor: pointer; white-space: nowrap;
+    }
+    .btn-submit:hover { background: #333; }
+    .btn-submit:disabled { background: #a0a0a0; border-color: #a0a0a0; cursor: not-allowed; }
+
+    /* ---------- HIGHLIGHT & NOTES ---------- */
+    mark.hl { background: #ffeb3b; color: inherit; cursor: pointer; padding: 0; }
+    mark.hl.has-note { background: #cfe3ff; border-bottom: 2px solid #0b57d0; }
+    mark.hl.note-end::after { content: "📝"; font-size: 11px; margin-left: 2px; }
+    .hl-menu, .note-pop {
+        position: fixed; display: none; z-index: 1000;
+        background: #fff; border: 1px solid #767676;
+        box-shadow: 0 3px 10px rgba(0,0,0,.2);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .hl-menu button {
+        display: block; width: 100%; min-width: 120px; text-align: left;
+        padding: 8px 16px; border: none; background: #fff;
+        font: 14px Arial, Helvetica, sans-serif; cursor: pointer;
+    }
+    .hl-menu button:hover { background: #e8eef9; }
+    .hl-menu button + button { border-top: 1px solid #eee; }
+    .note-pop { padding: 10px; width: 270px; }
+    .note-pop .np-title { font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+    .note-pop .np-quote { font-size: 12px; color: #555; font-style: italic; margin-bottom: 6px; max-height: 40px; overflow: hidden; }
+    .note-pop textarea {
+        width: 100%; height: 90px; resize: vertical; padding: 6px;
+        font: 14px Arial, Helvetica, sans-serif; border: 1px solid #767676;
+    }
+    .note-pop .np-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px; }
+    .note-pop .np-actions button { font: 13px Arial; padding: 4px 12px; border: 1px solid #767676; background: #fff; cursor: pointer; }
+    .note-pop .np-actions .np-save { background: #000; color: #fff; border-color: #000; }
+    .part-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+
+    /* ---------- TỪ VỰNG ---------- */
+    :root { --b1-color: #c99700; --b2-color: #2c9c6e; --c1-color: #d45c8c; --c2-color: #9b59b6; }
+    .legend {
+        position: sticky; top: -24px; z-index: 5;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+        background: #fff; border-bottom: 1px solid #e0e0e0;
+        padding: 8px 0; margin: -8px 0 16px; font-size: 13px;
+    }
+    .legend .dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+    .legend .dot span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .v { cursor: pointer; padding: 0 1px; }
+    .v.b1 { background: rgba(201, 151, 0, 0.10); border-bottom: 2px solid var(--b1-color); }
+    .v.b2 { background: rgba(44, 156, 110, 0.10); border-bottom: 2px solid var(--b2-color); }
+    .v.c1 { background: rgba(212, 92, 140, 0.10); border-bottom: 2px solid var(--c1-color); }
+    .v.c2 { background: rgba(155, 89, 182, 0.10); border-bottom: 2px solid var(--c2-color); }
+    .v:has(mark.hl) { background: transparent; }
+    .v mark.hl.has-note { background: #cfe3ff; }
+    .dynamic-tooltip {
+        position: fixed; z-index: 10000; pointer-events: none;
+        background: #222; color: #f5f5f5; padding: 10px 14px;
+        width: 300px; max-width: 85vw; font-size: 13px; line-height: 1.5;
+        box-shadow: 0 6px 18px rgba(0,0,0,.3); font-family: Arial, Helvetica, sans-serif;
+    }
+    .dynamic-tooltip b { color: #ffd54f; display: block; margin-bottom: 3px; font-size: 14px; }
+    .dynamic-tooltip i { color: #bbb; font-size: 12px; }
+    .dynamic-tooltip .synonym { margin-top: 6px; border-top: 1px solid #555; padding-top: 5px; color: #b9e6c9; font-size: 12px; }
+    .dynamic-tooltip .context-note { margin-top: 6px; border-top: 1px solid #555; padding-top: 5px; color: #ffd54f; font-size: 12px; }
+    .vocab-title { font-size: 17px; margin: 28px 0 10px; }
+    .vocab-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .vocab-table th { background: #f1f2ec; border: 1px solid #c8c8c8; padding: 8px; text-align: left; }
+    .vocab-table td { border: 1px solid #d8d8d8; padding: 7px 8px; vertical-align: top; }
+    .vocab-table tr:nth-child(even) td { background: #fafafa; }
+    .level-badge { display: inline-block; padding: 1px 6px; font-size: 11px; font-weight: 700; color: #fff; margin-left: 6px; }
+
+    @media (max-width: 900px) {
+        body { overflow: auto; height: auto; display: block; }
+        .dashboard { flex-direction: column; }
+        .reading-panel, .quiz-panel { width: 100%; padding: 20px; overflow: visible; }
+        .divider { flex: 0 0 8px; border: none; border-top: 1px solid #d0d0d0; border-bottom: 1px solid #d0d0d0; }
+        .topbar { height: auto; flex-wrap: wrap; gap: 8px; padding: 10px 16px; }
+        .navbar { position: sticky; bottom: 0; height: auto; padding: 8px 12px; flex-wrap: wrap; }
+        .candidate { font-size: 13px; }
+    }
+
+    /* ---------- RIÊNG BÀI NÀY ---------- */
+    .reading-panel p .para-letter { font-weight: 700; margin-right: 8px; }
+    .match-wrap { overflow-x: auto; }
+    .match-table { border-collapse: collapse; width: 100%; font-size: 15px; margin-top: 4px; }
+    .match-table th, .match-table td { border: 1px solid #a0a0a0; padding: 7px 4px; text-align: center; vertical-align: middle; }
+    .match-table th { background: #f1f2ec; font-weight: 700; }
+    .match-table td:first-child, .match-table th:first-child { text-align: left; width: 46%; min-width: 200px; line-height: 1.5; padding: 7px 6px; }
+    .match-table td:first-child b { margin-right: 6px; }
+    .match-table td.cell { cursor: pointer; }
+    .match-table td.cell:hover { background: #f6f6f0; }
+    .match-table input { width: 16px; height: 16px; accent-color: #000; cursor: pointer; }
+    .match-table td.is-correct { background: #e9f6ec; outline: 2px solid #1e8e3e; outline-offset: -2px; }
+    .match-table td.is-wrong { background: #fdecee; }
+    .exp-title { font-weight: 700; font-size: 16px; margin: 20px 0 6px; display: none; }
+    .exp-title.show { display: block; }
+
+    .mc-question { font-size: 15px; line-height: 1.6; margin-bottom: 10px; }
+    .mc-options { display: flex; flex-direction: column; gap: 2px; }
+    .mc-options label {
+        display: flex; align-items: flex-start; gap: 10px;
+        padding: 5px 8px; font-size: 15px; line-height: 1.5; cursor: pointer; width: fit-content;
+    }
+    .mc-options label:hover { background: #f1f2ec; }
+    .mc-options input { width: 16px; height: 16px; margin-top: 3px; accent-color: #000; flex-shrink: 0; }
+    .mc-options label b { min-width: 14px; }
+    .mc-options label.is-correct { background: #e9f6ec; font-weight: 700; }
+    .mc-options label.is-wrong { background: #fdecee; text-decoration: line-through; }
+    .opt-list { margin: 6px 0 0 0; padding-left: 0; list-style: none; }
+    .opt-list li { margin-bottom: 4px; }
+    .tfng-key { margin: 10px 0 0; border-collapse: collapse; }
+    .tfng-key td { padding: 2px 14px 2px 0; vertical-align: top; }
+    .tf-item { margin-bottom: 20px; }
+    .tf-item.active { background: #fbfbf6; }
+    .tf-stmt { font-size: 15px; line-height: 1.6; margin-bottom: 6px; }
+    .tf-stmt b { margin-right: 6px; }
+    .tf-options { display: flex; flex-direction: column; gap: 2px; padding-left: 22px; }
+    .tf-options label { display: flex; align-items: center; gap: 8px; font-size: 15px; cursor: pointer; padding: 3px 6px; width: fit-content; }
+    .tf-options label:hover { background: #f1f2ec; }
+    .tf-options input { width: 16px; height: 16px; accent-color: #000; }
+    .tf-options label.is-correct { background: #e9f6ec; font-weight: 700; }
+    .tf-options label.is-wrong { background: #fdecee; text-decoration: line-through; }
+    .people-box { border: 1px solid #000; padding: 10px 16px; margin-bottom: 14px; line-height: 1.9; width: fit-content; min-width: 260px; }
+    .people-box h3 { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+    .sent-item { font-size: 15px; line-height: 2.1; margin-bottom: 10px; }
+    .sent-item b { margin-right: 8px; }
+    .reading-panel p.subtitle { text-align: center; font-style: italic; margin-bottom: 20px; }
+    .reading-panel p.footnote { font-size: 13px; color: #555; }
+    .toast {
+        position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%);
+        background: #222; color: #fff; padding: 8px 16px; font-size: 14px; z-index: 2000;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-left">
+        <span class="logo">IELTS</span>
+        <span class="candidate"><a href="https://www.facebook.com/nvtielts/" target="_blank" rel="noopener">Nguyễn Văn Thắng</a></span>
+    </div>
+    <div class="topbar-right">
+        <span class="score" id="scoreDisplay">0 / 13</span>
+        <button class="btn-reset" id="resetQuizBtn">Làm lại</button>
+    </div>
+</header>
+
+<div class="part-bar">
+    <div><strong>Part 2</strong><br>Read the text and answer questions 14–26.</div>
+</div>
+
+<main class="dashboard">
+    <section class="reading-panel">
+        <h1>Australia’s camouflaged creatures</h1>
+
+        <div class="legend">
+            <span class="dot"><span style="background: var(--b1-color);"></span>B1</span>
+            <span class="dot"><span style="background: var(--b2-color);"></span>B2</span>
+            <span class="dot"><span style="background: var(--c1-color);"></span>C1</span>
+            <span class="dot"><span style="background: var(--c2-color);"></span>C2</span>
+        </div>
+
+        <p><span class="para-letter">A</span>Most <span class="v b1" data-word="species">species</span> use <span class="v b2" data-word="camouflage">camouflage</span> to some <span class="v b1" data-word="extent">extent</span>. If they are <span class="v b2" data-word="convincing">convincing</span>, they <span class="v b1" data-word="survive">survive</span> to pass their <span class="v b2" data-word="genes">genes</span> on to future generations. After generations of <span class="v b2" data-word="natural selection">natural selection</span>, animals can develop <span class="v b2" data-word="astonishingly">astonishingly</span> complex <span class="v b2" data-word="camouflage">camouflage</span> techniques, <span class="v b2" data-word="manipulating">manipulating</span> shape, colour and movement. ‘The <span class="v b2" data-word="principle">principle</span> of <span class="v b2" data-word="camouflage">camouflage</span> is to make it <span class="v c1" data-word="economically unviable">economically unviable</span> for a <span class="v b2" data-word="predator">predator</span> to <span class="v b2" data-word="pursue">pursue</span> a <span class="v b1" data-word="particular">particular</span> <span class="v b1" data-word="species">species</span> of <span class="v b2" data-word="prey">prey</span>.’ explains Professor Mark Elgar, of the University of Melbourne. ‘<span class="v b2" data-word="camouflage">Camouflage</span> increases the search time and, <span class="v b2" data-word="as a consequence">as a consequence</span>, the <span class="v b2" data-word="predator">predator</span> will simply target another <span class="v b1" data-word="species">species</span>, either because it doesn’t see the <span class="v b2" data-word="camouflaged">camouflaged</span> individual or it just finds something more obvious to do.’</p>
+        <p><span class="para-letter">B</span>The easiest way for an animal to <span class="v b2" data-word="disguise">disguise</span> itself is to be <span class="v b2" data-word="invisible">invisible</span> in its surroundings. <span class="v b2" data-word="to that end">To that end</span>, <span class="v b2" data-word="stick and leaf insects">stick and leaf insects</span> have <span class="v b2" data-word="evolved">evolved</span> complex <span class="v b2" data-word="camouflage">camouflage</span> to hide themselves from <span class="v b2" data-word="predators">predators</span>. Many have the <span class="v b2" data-word="texture">texture</span> of <span class="v b1" data-word="sticks">sticks</span> or dry leaves, while others <span class="v b2" data-word="imitate">imitate</span> <span class="v b2" data-word="living foliage">living foliage</span>, even the <span class="v b2" data-word="veins">veins</span> in a leaf. Some insects develop <span class="v b2" data-word="blemishes">blemishes</span> to match the <span class="v b1" data-word="spots">spots</span> caused by disease. A <span class="v b2" data-word="convincing">convincing</span> <span class="v b2" data-word="appearance">appearance</span> only works if its owner also acts the part, so during the day the creature using this type of <span class="v b2" data-word="camouflage">camouflage</span> keeps <span class="v b2" data-word="motionless">motionless</span>, or <span class="v b1" data-word="sways">sways</span> like a dead leaf in the <span class="v b1" data-word="breeze">breeze</span>. If <span class="v b2" data-word="disturbed">disturbed</span>, it falls to the ground and <span class="v b1" data-word="stays still">stays still</span>. <span class="v b2" data-word="entomologist">Entomologist</span> Paul Zborowski, who has spent decades photographing <span class="v c1" data-word="inconspicuous">inconspicuous</span> <span class="v b1" data-word="creatures">creatures</span>, rates the desert insects of Central Australia as the most convincingly <span class="v b2" data-word="disguised">disguised</span> creatures he's seen. ‘It's an <span class="v b2" data-word="incredibly">incredibly</span> old habitat so the creatures have had a long time to <span class="v b2" data-word="adapt">adapt</span>,' Zborowski explains. Most of them behave like <span class="v b1" data-word="stones">stones</span> and don't move all day, feeding only at night.</p>
+        <p><span class="para-letter">C</span>A tawny frogmouth sitting <span class="v b2" data-word="motionless">motionless</span> on a <span class="v b2" data-word="stump">stump</span> also illustrates the importance of pairing a <span class="v b2" data-word="persuasive">persuasive</span> <span class="v b2" data-word="costume">costume</span> with behaviour. Professor Gisela Kaplan of the University of New England, in Australia, says the frogmouth's skill at <span class="v b2" data-word="camouflage">camouflage</span> is learned behaviour. While <span class="v b2" data-word="adopting a pose">adopting a pose</span> may be a <span class="v b2" data-word="reflex">reflex</span> of the bird, and can be observed in a <span class="v b2" data-word="hatchling">hatchling</span>’s first week, the ability to choose a <span class="v b2" data-word="backdrop">backdrop</span> which matches its colouration does not develop for 4–6 months. When the chicks <span class="v b1" data-word="land">land</span>, they are usually highly <span class="v b2" data-word="conspicuous">conspicuous</span>, and their parents try to signal to them to move to a safe location.</p>
+        <p><span class="para-letter">D</span>Fixed <span class="v b2" data-word="camouflage">camouflage</span> is only good against a <span class="v b2" data-word="relatively">relatively</span> unchanging environment, so some animals, such as the <span class="v b2" data-word="cuttlefish">cuttlefish</span>, have <span class="v b2" data-word="evolved">evolved</span> an <span class="v c1" data-word="adaptable">adaptable</span> <span class="v b2" data-word="disguise">disguise</span>. The <span class="v b2" data-word="cuttlefish">cuttlefish</span> can almost <span class="v b2" data-word="instantly">instantly</span> change its colour, <span class="v b2" data-word="pattern">pattern</span> and <span class="v b2" data-word="texture">texture</span> to match its surroundings, using specialised <span class="v b2" data-word="cells">cells</span> and <span class="v b2" data-word="muscles">muscles</span>. On Queensland's <span class="v b2" data-word="reefs">reefs</span>, scientists have been studying another ocean <span class="v b2" data-word="dweller">dweller</span> that uses colour change, although not to <span class="v b2" data-word="blend into">blend into</span> the surroundings. Dr Karen Cheney, from the University of Queensland, says the bluestriped <span class="v b2" data-word="fangblenny">fangblenny</span> <span class="v b2" data-word="alters">alters</span> its colouration to <span class="v b2" data-word="mimic">mimic</span> other species of fish, allowing it to travel with them and benefit from safety in numbers. Its most impressive <span class="v b2" data-word="impersonation">impersonation</span> is of the black-with-neon-blue striped cleaner wrasse which eats the <span class="v b2" data-word="parasites">parasites</span> on larger fish. Not only does the fangblenny benefit from the reduced <span class="v b2" data-word="predation">predation</span> that comes with the wrasse’s beneficial relationships with other fish, but the <span class="v b2" data-word="disguise">disguise</span> also lets it get closer to prey. It <span class="v b2" data-word="darts out">darts out</span> from the safety of the wrasse’s cleaning station to <span class="v b1" data-word="nip">nip</span> at <span class="v b2" data-word="unsuspecting">unsuspecting</span> fish passing by but doesn't attack those coming to be cleaned.</p>
+        <p><span class="para-letter">E</span>The most famous form of <span class="v b2" data-word="mimicry">mimicry</span>, however, is for <span class="v b2" data-word="defence">defence</span>, not attack. Batesian <span class="v b2" data-word="mimicry">mimicry</span> refers to animals that gain protection from <span class="v b2" data-word="predators">predators</span> by imitating a dangerous organism, often using <span class="v b2" data-word="conspicuous">conspicuous</span> colours. The nineteenth-century naturalist Henry Bates first suggested this <span class="v b2" data-word="camouflage">camouflage</span> technique after noticing that several Amazonian butterfly species looked the same. The technique was later called after him. In Australian waters, the harmless harlequin snake eel sports the same black and white <span class="v b2" data-word="bandings">bandings</span> as the highly <span class="v b2" data-word="toxic">toxic</span>, yellow-lipped sea krait, ensuring no <span class="v b2" data-word="predator">predator</span> will attack. However, the success of Batesian <span class="v b2" data-word="mimicry">mimicry</span> depends on the ratio of <span class="v b2" data-word="mimics">mimics</span> to originals. If a <span class="v b2" data-word="predator">predator</span> <span class="v b2" data-word="encounters">encounters</span> too many that are <span class="v b2" data-word="edible">edible</span>, it will just assume none of the animals with those markings are dangerous, explains Martyn Robinson, an educational naturalist with the Australian Museum.</p>
+        <p><span class="para-letter">F</span>An <span class="v b2" data-word="imitation">imitation</span> of a more dangerous creature needn’t be exact, just enough to make potential <span class="v b2" data-word="predators">predators</span> <span class="v b2" data-word="hesitate">hesitate</span>. The hawk moth caterpillar has markings <span class="v b2" data-word="resembling">resembling</span> a snake’s eyes on its <span class="v b2" data-word="abdomen">abdomen</span>. When <span class="v b2" data-word="confronted">confronted</span>, the caterpillar pulls its head in and the eyes flash open. Whether the potential <span class="v b2" data-word="predator">predator</span> thinks it has seen a snake, or is simply <span class="v b2" data-word="startled">startled</span> is unclear, but the outcome is that the caterpillar lives to see another day.</p>
+        <p><span class="para-letter">G</span>In Queensland's Tablelands, the <span class="v b2" data-word="chameleon gecko">chameleon gecko</span> has another way of making <span class="v b2" data-word="predators">predators</span> hesitate. Its body is brown, but its tail is banded in black and white. Robinson explains that if attacked, the chameleon gecko will drop off its tail, which will <span class="v b2" data-word="wriggle around">wriggle around</span> on the ground. Many lizards do this, but in the case of the chameleon gecko the tail bones actually <span class="v b2" data-word="rub against">rub against</span> one another, so it <span class="v b2" data-word="squeaks">squeaks</span>. ‘The <span class="v b2" data-word="predator">predator</span> is, of course, thoroughly <span class="v b2" data-word="absorbed">absorbed</span> by this black-and-white-striped, wriggling, squeaking thing on the ground, and the gecko can <span class="v b2" data-word="sneak away">sneak away</span>,’ Robinson says. It's a one-time-only trick: the regrown tail is brown, the same as the gecko's body. Such <span class="v c1" data-word="precise">precise</span> <span class="v b2" data-word="disguise">disguise</span> and <span class="v b2" data-word="elaborate">elaborate</span> trickery illustrate the limitless possibilities of nature. But, as Robinson points out, only the most successful illusionists are here to tell the tale.</p>
+
+        <h2 class="vocab-title">Vocabulary</h2>
+        <table class="vocab-table" id="vocab-table">
+            <thead><tr><th>Word</th><th>IPA</th><th>Meaning</th><th>Synonym(s)</th></tr></thead>
+            <tbody id="vocab-table-body"></tbody>
+        </table>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="quiz-panel" id="quizPanel">
+        <div class="summary" id="summary"></div>
+        <div id="quiz-container"></div>
+    </section>
+</main>
+
+<footer class="navbar">
+    <div class="nav-part" id="navPart"><span>Part 2</span></div>
+    <button class="btn-submit" id="navSubmitBtn">Nộp bài</button>
+</footer>
+
+<div class="toast" id="toast"></div>
+<div class="hl-menu" id="hlMenu"></div>
+<div class="note-pop" id="notePop">
+    <div class="np-title">Notes</div>
+    <div class="np-quote" id="npQuote"></div>
+    <textarea id="npText" placeholder="Ghi chú của bạn..."></textarea>
+    <div class="np-actions">
+        <button id="npDelete">Delete</button>
+        <button id="npCancel">Cancel</button>
+        <button class="np-save" id="npSave">Save</button>
+    </div>
+</div>
+
+<script>
+    // ---------- ĐÁP ÁN ----------
+    const CORRECT = {
+        q14: "C", q15: "G", q16: "D", q17: "A", q18: "B",
+        q19: "C", q20: "B", q21: "F", q22: "A", q23: "E",
+        q24: ["reefs"], q25: ["parasites"], q26: ["prey"]
+    };
+    const ANS_DISPLAY = {};
+    const PARAS = 'ABCDEFG'.split('');
+    const PEOPLE = {
+        A: "Professor Mark Elgar", B: "Paul Zborowski", C: "Professor Gisela Kaplan",
+        D: "Dr Karen Cheney", E: "Henry Bates", F: "Martyn Robinson"
+    };
+    const paraItems = [
+        { num: 14, text: "a species that signals to its young to move to a place where they are less visible" },
+        { num: 15, text: "an instance where sound is used to help an animal escape" },
+        { num: 16, text: "a creature that can use camouflage to match a range of different backgrounds" },
+        { num: 17, text: "a claim that the majority of animals disguise themselves in some way" },
+        { num: 18, text: "examples of animals that use camouflage to look like plants" }
+    ];
+    const peopleItems = [
+        { num: 19, text: "One species has a camouflage tactic that is not present from birth." },
+        { num: 20, text: "Species that live in an ancient environment have become very effective at camouflaging themselves." },
+        { num: 21, text: "Part of an animal is left behind to distract predators." },
+        { num: 22, text: "If it takes too long to find one kind of prey, animals will look for an alternative source of food." },
+        { num: 23, text: "Camouflage can involve copying a threatening type of animal." }
+    ];
+
+    // ---------- GIẢI THÍCH TIẾNG VIỆT ----------
+    const explanations = {
+        14: {
+            kw: "a species that <b>signals to its young</b> to <b>move to a place</b> where they are <b>less visible</b>",
+            loc: "Đoạn C, câu cuối",
+            quote: "When the chicks land, they are usually highly conspicuous, and <b>their parents try to signal to them to move to a safe location</b>.",
+            vi: "\"its young\" = \"the chicks\" (chim non của cú mõm ếch). \"signals ... to move to a place\" = \"signal to them to move to a safe location\". \"less visible\" ứng với chỗ an toàn, vì lúc đầu chim non \"highly conspicuous\" (rất dễ bị nhìn thấy). Đáp án: <b>C</b>.",
+            tip: "Biết nghĩa \"conspicuous\" (dễ thấy) sẽ hiểu ngay vì sao \"safe location\" ứng với \"less visible\"."
+        },
+        15: {
+            kw: "an instance where <b>sound</b> is used to help an animal <b>escape</b>",
+            loc: "Đoạn G, câu 4 và câu 5",
+            quote: "...in the case of the chameleon gecko the tail bones actually rub against one another, <b>so it squeaks</b>. 'The predator is, of course, thoroughly absorbed by this black-and-white-striped, wriggling, squeaking thing on the ground, and <b>the gecko can sneak away</b>.'",
+            vi: "\"sound\" ứng với \"squeaks\" (kêu chít chít). \"escape\" = \"sneak away\" (lén bỏ đi). Chiếc đuôi rụng vừa ngoe nguẩy vừa phát ra tiếng kêu khiến kẻ săn mồi mải chú ý, nhờ đó tắc kè trốn thoát. Đáp án: <b>G</b>.",
+            tip: "Đoạn F (sâu bướm) cũng nói về việc thoát thân, nhưng dùng hình ảnh mắt rắn, không dùng âm thanh."
+        },
+        16: {
+            kw: "camouflage to <b>match a range of different backgrounds</b>",
+            loc: "Đoạn D, câu 1 và câu 2",
+            quote: "Fixed camouflage is only good against a relatively unchanging environment, so some animals, such as the cuttlefish, have evolved an <b>adaptable disguise</b>. The cuttlefish can almost instantly <b>change its colour, pattern and texture to match its surroundings</b>...",
+            vi: "\"match a range of different backgrounds\" (khớp với nhiều nền khác nhau) ứng với \"adaptable disguise\" và khả năng đổi màu, hoa văn, kết cấu để hợp với môi trường xung quanh. Loài đó là mực nang (cuttlefish). Đáp án: <b>D</b>.",
+            tip: "Cá fangblenny trong cùng đoạn D cũng đổi màu, nhưng để <b>giống loài cá khác</b>, không phải để hòa vào nền."
+        },
+        17: {
+            kw: "a claim that <b>the majority of animals</b> disguise themselves <b>in some way</b>",
+            loc: "Đoạn A, câu 1",
+            quote: "<b>Most species use camouflage to some extent.</b>",
+            vi: "\"the majority of animals\" = \"Most species\". \"disguise themselves\" = \"use camouflage\". \"in some way\" ứng với \"to some extent\" (ở một mức độ nào đó). Đáp án: <b>A</b>.",
+            tip: "Câu đầu của bài thường chứa nhận định khái quát, nên đây là chỗ dễ lấy điểm."
+        },
+        18: {
+            kw: "animals that use camouflage to <b>look like plants</b>",
+            loc: "Đoạn B, câu 2 và câu 3",
+            quote: "...<b>stick and leaf insects</b> have evolved complex camouflage ... Many have <b>the texture of sticks or dry leaves</b>, while others <b>imitate living foliage, even the veins in a leaf</b>.",
+            vi: "\"look like plants\" ứng với việc côn trùng có kết cấu giống cành cây, lá khô, hoặc bắt chước tán lá sống, thậm chí cả gân lá. \"examples\" (số nhiều) khớp với \"stick and leaf insects\". Đáp án: <b>B</b>.",
+            tip: "Cú mõm ếch ở đoạn C đậu trên gốc cây, nhưng đó là chọn <b>nền</b> phù hợp màu, không phải bắt chước hình dạng cây."
+        },
+        19: {
+            kw: "a camouflage tactic that is <b>not present from birth</b>",
+            loc: "Đoạn C, câu 2 và câu 3",
+            quote: "Professor Gisela Kaplan ... says <b>the frogmouth's skill at camouflage is learned behaviour</b>. While adopting a pose may be a reflex ..., <b>the ability to choose a backdrop which matches its colouration does not develop for 4–6 months</b>.",
+            vi: "\"not present from birth\" (không có sẵn từ khi sinh ra) ứng với \"learned behaviour\" (hành vi học được) và \"does not develop for 4–6 months\" (phải 4–6 tháng mới hình thành). Người nói là <b>C</b> (Professor Gisela Kaplan).",
+            tip: "Phân biệt: tư thế đứng im là phản xạ (reflex), có ngay từ tuần đầu. Thứ phải học là khả năng chọn nền hợp màu."
+        },
+        20: {
+            kw: "Species that live in an <b>ancient environment</b> have become <b>very effective</b> at camouflaging",
+            loc: "Đoạn B, hai câu cuối",
+            quote: "...Paul Zborowski ... rates the desert insects of Central Australia as <b>the most convincingly disguised creatures</b> he's seen. '<b>It's an incredibly old habitat</b> so the creatures have had a long time to adapt,' Zborowski explains.",
+            vi: "\"ancient environment\" = \"incredibly old habitat\". \"very effective at camouflaging\" = \"the most convincingly disguised\". Người nói là <b>B</b> (Paul Zborowski).",
+            tip: "\"ancient\" và \"old\" là cặp đồng nghĩa rất hay gặp trong IELTS."
+        },
+        21: {
+            kw: "<b>Part of an animal is left behind</b> to <b>distract</b> predators",
+            loc: "Đoạn G, câu 3 và câu 5",
+            quote: "<b>Robinson explains</b> that if attacked, <b>the chameleon gecko will drop off its tail</b>, which will wriggle around on the ground. ... 'The predator is ... <b>thoroughly absorbed</b> by this ... wriggling, squeaking thing...'",
+            vi: "\"Part of an animal is left behind\" = \"drop off its tail\" (rụng đuôi). \"distract\" (làm phân tâm) ứng với \"thoroughly absorbed\" (bị cuốn hút hoàn toàn). Người giải thích là <b>F</b> (Martyn Robinson).",
+            tip: "Tên Robinson xuất hiện ở cả đoạn E và đoạn G. Câu 21 khớp với phần đoạn G."
+        },
+        22: {
+            kw: "If it <b>takes too long to find</b> one kind of prey, animals will look for an <b>alternative</b>",
+            loc: "Đoạn A, hai câu cuối",
+            quote: "...explains Professor Mark Elgar ... 'Camouflage <b>increases the search time</b> and, as a consequence, <b>the predator will simply target another species</b>...'",
+            vi: "\"takes too long to find\" ứng với \"increases the search time\" (tăng thời gian tìm kiếm). \"look for an alternative source of food\" = \"target another species\". Người nói là <b>A</b> (Professor Mark Elgar).",
+            tip: "Cụm \"economically unviable\" (không đáng công) trong câu trước cũng diễn đạt cùng ý: tốn thời gian thì kẻ săn mồi bỏ qua."
+        },
+        23: {
+            kw: "Camouflage can involve <b>copying a threatening</b> type of animal",
+            loc: "Đoạn E, câu 1 và câu 2",
+            quote: "Batesian mimicry refers to animals that gain protection from predators by <b>imitating a dangerous organism</b> ... <b>The nineteenth-century naturalist Henry Bates first suggested this camouflage technique</b>...",
+            vi: "\"copying\" = \"imitating\". \"threatening type of animal\" = \"dangerous organism\". Người đầu tiên đưa ra ý tưởng này là <b>E</b> (Henry Bates), và kỹ thuật được đặt theo tên ông.",
+            tip: "Bẫy: Martyn Robinson cũng nói về Batesian mimicry ở cuối đoạn E, nhưng ông chỉ giải thích về <b>tỉ lệ</b> loài bắt chước so với loài thật, không phải ý \"copying a threatening animal\"."
+        },
+        24: {
+            kw: "Dr Karen Cheney studies the bluestriped fangblenny on ______ off Queensland's coast",
+            loc: "Đoạn D, câu 3 và câu 4",
+            quote: "<b>On Queensland's reefs</b>, scientists have been studying another ocean dweller ... Dr Karen Cheney ... says the bluestriped fangblenny...",
+            vi: "\"off Queensland's coast\" ứng với \"Queensland's reefs\" (các rạn san hô ở Queensland). Đáp án: <b>reefs</b>.",
+            tip: "Viết số nhiều \"reefs\" vì trước chỗ trống không có mạo từ."
+        },
+        25: {
+            kw: "a fish that is welcomed by other species as it <b>gets rid of</b> their ______",
+            loc: "Đoạn D, câu 5",
+            quote: "Its most impressive impersonation is of the black-with-neon-blue striped cleaner wrasse which <b>eats the parasites on larger fish</b>.",
+            vi: "\"gets rid of\" (loại bỏ) ứng với \"eats\". Thứ bị loại bỏ là <b>parasites</b> (ký sinh trùng) trên cơ thể cá lớn. Vì thế các loài khác \"welcome\" (hoan nghênh) cá bàng chài dọn vệ sinh.",
+            tip: "Chú ý chính tả: p-a-r-a-s-i-t-e-s."
+        },
+        26: {
+            kw: "The fangblenny can <b>approach</b> its ______ without drawing the attention of predators",
+            loc: "Đoạn D, hai câu cuối",
+            quote: "...the disguise also <b>lets it get closer to prey</b>. It darts out from the safety of the wrasse's cleaning station to nip at unsuspecting fish passing by...",
+            vi: "\"approach\" (tiến lại gần) = \"get closer to\". Đáp án: <b>prey</b> (con mồi).",
+            tip: "Không điền \"fish\": câu \"get closer to prey\" khớp trực tiếp với \"approach its ___\". Tính từ sở hữu \"its\" cũng hợp với \"prey\"."
+        }
+    };
+
+    // ---------- TRẠNG THÁI ----------
+    const FIRST = 14, LAST = 26, TOTAL = 13;
+    const emptyUser = () => { const u = {}; for (let n = FIRST; n <= LAST; n++) u[`q${n}`] = ""; return u; };
+    let user = emptyUser();
+    let submitted = false;
+
+    const kindOf = n => n <= 18 ? 'para' : (n <= 23 ? 'people' : 'gap');
+    const norm = s => (s || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.,;:!?'"’]/g, '');
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    function isCorrect(n) {
+        if (kindOf(n) === 'gap') return CORRECT[`q${n}`].includes(norm(user[`q${n}`]));
+        return user[`q${n}`] === CORRECT[`q${n}`];
+    }
+    const isAnswered = n => !!norm(user[`q${n}`]);
+
+    function toast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg; t.style.display = 'block';
+        clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 2000);
+    }
+
+    function ansLabel(n, v) {
+        if (!v) return "(bỏ trống)";
+        if (kindOf(n) === 'people') return `${v}. ${PEOPLE[v]}`;
+        return esc(v);
+    }
+
+    function expHtml(n) {
+        const e = explanations[n];
+        const ok = isCorrect(n);
+        const key = CORRECT['q' + n];
+        const ans = ANS_DISPLAY[n] || (Array.isArray(key) ? key[0] : key);
+        let html = `
+            <div class="verdict">${ok ? '✓ Đúng' : '✗ Sai'} | Câu ${n}: Bạn trả lời: <u>${ansLabel(n, user['q' + n])}</u> | Đáp án: <u>${ansLabel(n, ans)}</u></div>
+            <p><b>🔑 Từ khóa:</b> ${e.kw}</p>
+            <p><b>📍 Vị trí:</b> ${e.loc}</p>
+            <div class="quote">${e.quote}</div>
+            <p><b>📖 Giải thích:</b> ${e.vi}</p>`;
+        if (e.opts) html += `
+            <p><b>Phân tích từng phương án:</b></p>
+            <ul class="opt-list">
+                ${Object.entries(e.opts).map(([L, why]) => `<li>${L === key ? '✅' : '❌'} <b>${L}</b>: ${why}</li>`).join('')}
+            </ul>`;
+        if (e.tip) html += `<div class="tip">💡 <b>Mẹo:</b> ${e.tip}</div>`;
+        return html;
+    }
+
+    const gapInput = n => `<input type="text" class="gap" id="q-${n}" data-q="${n}" placeholder="${n}" autocomplete="off" spellcheck="false" value="${esc(user['q' + n])}" ${submitted ? 'disabled' : ''}>`;
+
+    function matchTable(items, letters, dis) {
+        return `
+            <div class="match-wrap">
+            <table class="match-table">
+                <thead><tr><th></th>${letters.map(L => `<th>${L}</th>`).join('')}</tr></thead>
+                <tbody>
+                ${items.map(it => `
+                    <tr id="q-${it.num}">
+                        <td><b>${it.num}</b>${it.text}</td>
+                        ${letters.map(L => `<td class="cell" data-q="${it.num}" data-val="${L}"><input type="radio" name="q${it.num}" value="${L}" aria-label="${it.num} ${L}" ${user['q' + it.num] === L ? 'checked' : ''} ${dis}></td>`).join('')}
+                    </tr>`).join('')}
+                </tbody>
+            </table>
+            </div>`;
+    }
+
+    function renderQuiz() {
+        const dis = submitted ? 'disabled' : '';
+        let html = `
+        <div class="q-block" id="block-para">
+            <h2>Questions 14–18</h2>
+            <div class="q-instr">
+                <p>Reading Passage has seven sections, <b>A–G</b>.</p>
+                <p>Which section contains the following information?</p>
+                <p>Write the correct letter, <b>A–G</b>, in boxes 14–18 on your answer sheet.</p>
+            </div>
+            ${matchTable(paraItems, PARAS, dis)}
+            <div class="exp-title" id="paraExpTitle">Giải thích chi tiết câu 14–18</div>
+            ${paraItems.map(it => `<div class="exp" id="exp-${it.num}"></div>`).join('')}
+        </div>
+
+        <div class="q-block" id="block-people">
+            <h2>Questions 19–23</h2>
+            <div class="q-instr">
+                <p>Look at the following statements (Questions 19–23) and the list of people below.</p>
+                <p>Match each statement with the correct person, <b>A–F</b>.</p>
+                <p>Write the correct letter, <b>A–F</b>, in boxes 19–23 on your answer sheet.</p>
+            </div>
+            <div class="people-box">
+                <h3>List of People</h3>
+                ${Object.entries(PEOPLE).map(([L, name]) => `<div><b>${L}</b>&nbsp;&nbsp;${name}</div>`).join('')}
+            </div>
+            ${matchTable(peopleItems, Object.keys(PEOPLE), dis)}
+            <div class="exp-title" id="peopleExpTitle">Giải thích chi tiết câu 19–23</div>
+            ${peopleItems.map(it => `<div class="exp" id="exp-${it.num}"></div>`).join('')}
+        </div>
+
+        <div class="q-block" id="block-gap">
+            <h2>Questions 24–26</h2>
+            <div class="q-instr">
+                <p>Complete the summary below.</p>
+                <p>Choose <b>ONE WORD ONLY</b> from the passage for each answer.</p>
+                <p>Write your answers in boxes 24–26 on your answer sheet.</p>
+            </div>
+            <div class="notes-box">
+                <h3>The bluestriped fangblenny</h3>
+                <p>Dr Karen Cheney studies the bluestriped fangblenny on ${gapInput(24)} off Queensland’s coast. She found that the fangblenny was able to make itself resemble other fish by adjusting its colouration. The fangblenny impersonates the striped cleaner wrasse, a fish that is welcomed by other species as it gets rid of their ${gapInput(25)}. The fangblenny can approach its ${gapInput(26)} without drawing the attention of predators or disturbing the work of the striped cleaner wrasse.</p>
+            </div>
+            <div class="exp-title" id="gapExpTitle">Giải thích chi tiết câu 24–26</div>
+            ${[24, 25, 26].map(n => `<div class="exp" id="exp-${n}"></div>`).join('')}
+        </div>`;
+        html += `<button class="btn-submit" id="submitQuizBtn" style="width:100%;padding:12px" ${dis}>Nộp bài và xem giải thích</button>`;
+
+        document.getElementById('quiz-container').innerHTML = html;
+
+        for (let n = 14; n <= 23; n++) {
+            document.querySelectorAll(`input[name="q${n}"]`).forEach(r => r.addEventListener('change', e => {
+                if (e.target.checked) user[`q${n}`] = e.target.value;
+                updateNav();
+            }));
+        }
+        document.querySelectorAll('.match-table td.cell').forEach(td => td.addEventListener('click', e => {
+            if (submitted || e.target.tagName === 'INPUT' || !getSelection().isCollapsed) return;
+            const r = td.querySelector('input'); r.checked = true; r.dispatchEvent(new Event('change'));
+        }));
+        document.querySelectorAll('.gap').forEach(inp => inp.addEventListener('input', e => {
+            user[`q${e.target.dataset.q}`] = e.target.value;
+            updateNav();
+        }));
+        document.getElementById('submitQuizBtn').addEventListener('click', evaluateQuiz);
+        updateNav();
+    }
+
+    function buildNav() {
+        const nav = document.getElementById('navPart');
+        let h = `<span>Part 2</span>`;
+        for (let n = FIRST; n <= LAST; n++) h += `<button class="nav-num" id="nav-${n}" data-q="${n}">${n}</button>`;
+        nav.innerHTML = h;
+        nav.querySelectorAll('.nav-num').forEach(b => b.addEventListener('click', () => {
+            const n = +b.dataset.q;
+            const target = document.getElementById(`q-${n}`);
+            if (!target) return;
+            target.scrollIntoView({ behavior: 'smooth', block: n === 40 ? 'start' : 'center' });
+            if (kindOf(n) === 'gap' && !submitted) setTimeout(() => target.focus({ preventScroll: true }), 300);
+        }));
+    }
+
+    function updateNav() {
+        for (let n = FIRST; n <= LAST; n++) {
+            const b = document.getElementById(`nav-${n}`);
+            b.className = 'nav-num';
+            if (submitted) b.classList.add(isCorrect(n) ? 'correct' : 'wrong');
+            else if (isAnswered(n)) b.classList.add('answered');
+        }
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        let blanks = 0;
+        for (let n = FIRST; n <= LAST; n++) if (!isAnswered(n)) blanks++;
+        if (blanks > 0 && !confirm(`Bạn còn ${blanks} câu chưa trả lời. Vẫn nộp bài?`)) return;
+
+        submitted = true;
+        let score = 0;
+        for (let n = FIRST; n <= LAST; n++) {
+            const ok = isCorrect(n);
+            if (ok) score++;
+            const box = document.getElementById(`exp-${n}`);
+            box.innerHTML = expHtml(n);
+            box.className = `exp show ${ok ? 'ok' : 'bad'}`;
+            const k = kindOf(n);
+            if (k === 'gap') {
+                document.getElementById(`q-${n}`).classList.add(ok ? 'correct' : 'wrong');
+            } else {
+                document.querySelectorAll(`#q-${n} td.cell`).forEach(td => {
+                    if (td.dataset.val === CORRECT['q' + n]) td.classList.add('is-correct');
+                    else if (td.dataset.val === user['q' + n]) td.classList.add('is-wrong');
+                });
+            }
+        }
+        ['paraExpTitle', 'peopleExpTitle', 'gapExpTitle'].forEach(id => document.getElementById(id).classList.add('show'));
+
+        document.querySelectorAll('.quiz-panel input').forEach(el => el.disabled = true);
+        document.getElementById('submitQuizBtn').disabled = true;
+        document.getElementById('navSubmitBtn').disabled = true;
+        document.getElementById('scoreDisplay').innerText = `${score} / ${TOTAL}`;
+
+        const summary = document.getElementById('summary');
+        summary.innerHTML = `<b>Kết quả: ${score}/${TOTAL} câu đúng.</b>`;
+        summary.classList.add('show');
+        document.getElementById('quizPanel').scrollTo({ top: 0, behavior: 'smooth' });
+        updateNav();
+    }
+
+    function resetAll() {
+        clearAllHighlights();
+        submitted = false;
+        user = emptyUser();
+        document.getElementById('scoreDisplay').innerText = `0 / ${TOTAL}`;
+        document.getElementById('summary').classList.remove('show');
+        document.getElementById('navSubmitBtn').disabled = false;
+        renderQuiz();
+        document.getElementById('quizPanel').scrollTo({ top: 0 });
+    }
+
+
+    // ---------- HIGHLIGHT & NOTES (giống IELTS trên máy tính) ----------
+    const hl = { notes: {}, seq: 0 };
+    const hlMenu = document.getElementById('hlMenu');
+    const notePop = document.getElementById('notePop');
+    let pendingRange = null, activeId = null, noteId = null;
+
+    function hlRoot(node) {
+        const el = node && (node.nodeType === 1 ? node : node.parentElement);
+        if (!el || el.closest('input, textarea, button, .hl-menu, .note-pop, .navbar, .topbar')) return null;
+        return el.closest('.reading-panel, .quiz-panel');
+    }
+
+    function wrapRange(range, id) {
+        let root = range.commonAncestorContainer;
+        if (root.nodeType !== 1) root = root.parentNode;
+        const nodes = [];
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: n => (range.intersectsNode(n) && n.nodeValue.trim() &&
+                !n.parentElement.closest('input, textarea, button, script, style'))
+                ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+        });
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        if (root.nodeType === 3 && range.intersectsNode(root)) nodes.push(root);
+        let made = 0;
+        nodes.forEach(n => {
+            const start = n === range.startContainer ? range.startOffset : 0;
+            const end = n === range.endContainer ? range.endOffset : n.length;
+            if (start >= end) return;
+            if (end < n.length) n.splitText(end);
+            const target = start > 0 ? n.splitText(start) : n;
+            if (!target.nodeValue.trim()) return;
+            const m = document.createElement('mark');
+            m.className = 'hl';
+            m.dataset.id = id;
+            target.parentNode.insertBefore(m, target);
+            m.appendChild(target);
+            made++;
+        });
+        return made;
+    }
+
+    const marksOf = id => document.querySelectorAll(`mark.hl[data-id="${id}"]`);
+
+    function unwrap(id) {
+        marksOf(id).forEach(m => {
+            const p = m.parentNode;
+            while (m.firstChild) p.insertBefore(m.firstChild, m);
+            p.removeChild(m);
+            p.normalize();
+        });
+        delete hl.notes[id];
+    }
+
+    function clearAllHighlights() {
+        [...new Set([...document.querySelectorAll('mark.hl')].map(m => m.dataset.id))].forEach(unwrap);
+        hl.notes = {};
+    }
+
+    function refreshNote(id) {
+        const marks = marksOf(id);
+        const txt = hl.notes[id];
+        marks.forEach((m, k) => {
+            m.classList.toggle('has-note', !!txt);
+            m.classList.toggle('note-end', !!txt && k === marks.length - 1);
+            if (txt) m.title = txt; else m.removeAttribute('title');
+        });
+    }
+
+    function place(el, x, y) {
+        el.style.display = 'block';
+        const w = el.offsetWidth, h = el.offsetHeight;
+        el.style.left = Math.max(6, Math.min(x - w / 2, innerWidth - w - 6)) + 'px';
+        el.style.top = Math.max(6, Math.min(y + h > innerHeight - 6 ? y - h - 30 : y, innerHeight - h - 6)) + 'px';
+    }
+
+    function showMenu(x, y, mode) {
+        hlMenu.innerHTML = mode === 'new'
+            ? `<button data-a="hl">Highlight</button><button data-a="note">Notes</button>`
+            : `<button data-a="note">${hl.notes[activeId] ? 'Edit note' : 'Notes'}</button><button data-a="clear">Clear</button><button data-a="clearall">Clear all</button>`;
+        place(hlMenu, x, y);
+    }
+    const hideMenu = () => { hlMenu.style.display = 'none'; };
+    const hideNote = () => { notePop.style.display = 'none'; noteId = null; };
+
+    function openNote(id) {
+        noteId = id;
+        const marks = marksOf(id);
+        if (!marks.length) return;
+        const quote = [...marks].map(m => m.textContent).join(' ');
+        document.getElementById('npQuote').textContent = '"' + (quote.length > 90 ? quote.slice(0, 90) + '…' : quote) + '"';
+        document.getElementById('npText').value = hl.notes[id] || '';
+        const r = marks[marks.length - 1].getBoundingClientRect();
+        place(notePop, r.left + r.width / 2, r.bottom + 8);
+        document.getElementById('npText').focus();
+    }
+
+    function handlePointer(e) {
+        if (e.target.closest && e.target.closest('.hl-menu, .note-pop')) return false;
+        const sel = getSelection();
+        if (sel.rangeCount && !sel.isCollapsed) {
+            const range = sel.getRangeAt(0);
+            const r1 = hlRoot(range.startContainer), r2 = hlRoot(range.endContainer);
+            if (r1 && r1 === r2 && range.toString().trim()) {
+                pendingRange = range.cloneRange();
+                const rects = [...range.getClientRects()].filter(r => r.width > 0 && r.bottom > 0 && r.top < innerHeight);
+                const rect = rects.length ? rects[rects.length - 1] : range.getBoundingClientRect();
+                const x = e.clientX ?? rect.right, y = e.clientY != null ? Math.max(e.clientY, rect.bottom) : rect.bottom;
+                showMenu(x, Math.min(y, innerHeight - 10) + 8, 'new');
+                return true;
+            }
+        }
+        const mark = e.target.closest && e.target.closest('mark.hl');
+        if (mark) {
+            activeId = mark.dataset.id;
+            const x = e.clientX ?? mark.getBoundingClientRect().left;
+            const y = e.clientY ?? mark.getBoundingClientRect().bottom;
+            showMenu(x, y + 12, 'existing');
+            return true;
+        }
+        hideMenu();
+        return false;
+    }
+
+    document.addEventListener('mouseup', e => setTimeout(() => handlePointer(e), 0));
+    document.addEventListener('touchend', e => setTimeout(() => handlePointer({
+        target: e.target,
+        clientX: e.changedTouches[0]?.clientX,
+        clientY: e.changedTouches[0]?.clientY
+    }), 250));
+    document.addEventListener('contextmenu', e => {
+        const inMark = e.target.closest && e.target.closest('mark.hl');
+        const sel = getSelection();
+        if (inMark || (!sel.isCollapsed && hlRoot(sel.anchorNode))) e.preventDefault();
+    });
+    document.addEventListener('mousedown', e => {
+        if (!e.target.closest('.note-pop') && notePop.style.display === 'block') hideNote();
+    });
+
+    hlMenu.addEventListener('mousedown', e => e.preventDefault());
+    hlMenu.addEventListener('click', e => {
+        const a = e.target.dataset.a;
+        if (!a) return;
+        if (a === 'hl' || (a === 'note' && pendingRange && hlMenu.querySelector('[data-a="hl"]'))) {
+            const id = 'h' + (++hl.seq);
+            if (wrapRange(pendingRange, id)) {
+                getSelection().removeAllRanges();
+                if (a === 'note') { hideMenu(); openNote(id); return; }
+            }
+        } else if (a === 'note') {
+            hideMenu(); openNote(activeId); return;
+        } else if (a === 'clear') {
+            unwrap(activeId);
+        } else if (a === 'clearall') {
+            clearAllHighlights();
+        }
+        pendingRange = null;
+        hideMenu();
+    });
+
+    document.getElementById('npSave').addEventListener('click', () => {
+        const t = document.getElementById('npText').value.trim();
+        if (t) hl.notes[noteId] = t; else delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npDelete').addEventListener('click', () => {
+        delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npCancel').addEventListener('click', hideNote);
+    document.querySelectorAll('.reading-panel, .quiz-panel').forEach(p => p.addEventListener('scroll', () => { hideMenu(); hideNote(); }));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideMenu(); hideNote(); } });
+
+    // ---------- TỪ VỰNG ----------
+    const vocabulary = [
+        { w: "species", lvl: "b1", en: "a group of living organisms capable of interbreeding", vn: "Loài", syn: "type, kind, breed", ipa: "/ˈspiː.ʃiːz/" },
+        { w: "camouflage", lvl: "b2", en: "the act of hiding by blending into surroundings", vn: "Ngụy trang", syn: "disguise, concealment", ipa: "/ˈkæm.ə.flɑːʒ/" },
+        { w: "extent", lvl: "b1", en: "the degree or scope to which something applies", vn: "Mức độ", syn: "degree, scope", ipa: "/ɪkˈstent/" },
+        { w: "convincing", lvl: "b2", en: "capable of causing someone to believe", vn: "Thuyết phục", syn: "persuasive, credible", ipa: "/kənˈvɪn.sɪŋ/" },
+        { w: "survive", lvl: "b1", en: "continue to live or exist", vn: "Sống sót", syn: "live, endure", ipa: "/səˈvaɪv/" },
+        { w: "genes", lvl: "b2", en: "units of heredity", vn: "Gen", syn: "DNA, hereditary units", ipa: "/dʒiːnz/" },
+        { w: "astonishingly", lvl: "b2", en: "in a way that causes great surprise", vn: "Đáng kinh ngạc", syn: "amazingly, remarkably", ipa: "/əˈstɒn.ɪ.ʃɪŋ.li/" },
+        { w: "manipulating", lvl: "b2", en: "controlling or influencing skillfully", vn: "Thao tác, điều khiển", syn: "handling, controlling", ipa: "/məˈnɪp.jə.leɪ.tɪŋ/" },
+        { w: "principle", lvl: "b2", en: "a fundamental truth or proposition", vn: "Nguyên tắc", syn: "rule, concept", ipa: "/ˈprɪn.sə.pəl/" },
+        { w: "economically unviable", lvl: "c1", en: "not profitable or worthwhile", vn: "Không khả thi về mặt kinh tế", syn: "unprofitable, unsustainable", ipa: "phrase" },
+        { w: "predator", lvl: "b2", en: "animal that hunts other animals", vn: "Động vật săn mồi", syn: "hunter, carnivore", ipa: "/ˈpred.ə.tər/" },
+        { w: "predators", lvl: "b2", en: "plural of predator", vn: "Những động vật săn mồi", syn: "hunters, carnivores", ipa: "/ˈpred.ə.təz/" },
+        { w: "pursue", lvl: "b2", en: "follow in order to catch or attack", vn: "Theo đuổi", syn: "chase, follow", ipa: "/pəˈsjuː/" },
+        { w: "particular", lvl: "b1", en: "specific", vn: "Cụ thể", syn: "specific, certain", ipa: "/pəˈtɪk.jə.lər/" },
+        { w: "prey", lvl: "b2", en: "animal hunted by another", vn: "Con mồi", syn: "quarry, victim", ipa: "/preɪ/" },
+        { w: "as a consequence", lvl: "b2", en: "as a result", vn: "Kết quả là", syn: "therefore, thus", ipa: "phrase" },
+        { w: "camouflaged", lvl: "b2", en: "hidden by camouflage", vn: "Được ngụy trang", syn: "disguised, concealed", ipa: "/ˈkæm.ə.flɑːʒd/" },
+        { w: "disguise", lvl: "b2", en: "alter appearance to hide", vn: "Cải trang", syn: "mask, conceal", ipa: "/dɪsˈɡaɪz/" },
+        { w: "invisible", lvl: "b2", en: "unable to be seen", vn: "Vô hình", syn: "hidden, unseen", ipa: "/ɪnˈvɪz.ə.bəl/" },
+        { w: "to that end", lvl: "b2", en: "for that purpose", vn: "Với mục đích đó", syn: "for that reason", ipa: "phrase" },
+        { w: "stick and leaf insects", lvl: "b2", en: "insects that resemble sticks/leaves", vn: "Côn trùng que và lá", syn: "phasmids", ipa: "phrase" },
+        { w: "evolved", lvl: "b2", en: "developed gradually", vn: "Tiến hóa", syn: "developed, adapted", ipa: "/ɪˈvɒlvd/" },
+        { w: "texture", lvl: "b2", en: "feel/appearance of surface", vn: "Kết cấu", syn: "fabric, grain", ipa: "/ˈteks.tʃər/" },
+        { w: "sticks", lvl: "b1", en: "thin pieces of wood", vn: "Cành cây, que", syn: "twigs", ipa: "/stɪks/" },
+        { w: "imitate", lvl: "b2", en: "copy or mimic", vn: "Bắt chước", syn: "copy, emulate", ipa: "/ˈɪm.ɪ.teɪt/" },
+        { w: "living foliage", lvl: "b2", en: "green leaves", vn: "Tán lá sống", syn: "greenery, leaves", ipa: "phrase" },
+        { w: "veins", lvl: "b2", en: "vascular structures in leaves", vn: "Gân lá", syn: "nerves, ribs", ipa: "/veɪnz/" },
+        { w: "blemishes", lvl: "b2", en: "small marks", vn: "Vết nhơ, đốm", syn: "marks, flaws", ipa: "/ˈblem.ɪ.ʃɪz/" },
+        { w: "spots", lvl: "b1", en: "small round marks", vn: "Đốm", syn: "dots", ipa: "/spɒts/" },
+        { w: "appearance", lvl: "b2", en: "the way something looks", vn: "Ngoại hình", syn: "look, aspect", ipa: "/əˈpɪə.rəns/" },
+        { w: "motionless", lvl: "b2", en: "not moving", vn: "Bất động", syn: "still, stationary", ipa: "/ˈməʊ.ʃən.ləs/" },
+        { w: "sways", lvl: "b1", en: "moves slowly side to side", vn: "Đu đưa", syn: "rocks, swings", ipa: "/sweɪz/" },
+        { w: "breeze", lvl: "b1", en: "gentle wind", vn: "Gió nhẹ", syn: "wind, zephyr", ipa: "/briːz/" },
+        { w: "disturbed", lvl: "b2", en: "interrupted", vn: "Bị quấy rầy", syn: "interrupted", ipa: "/dɪˈstɜːbd/" },
+        { w: "stays still", lvl: "b1", en: "remains without moving", vn: "Ở yên", syn: "remains motionless", ipa: "phrase" },
+        { w: "entomologist", lvl: "b2", en: "scientist who studies insects", vn: "Nhà côn trùng học", syn: "insect expert", ipa: "/ˌen.təˈmɒl.ə.dʒɪst/" },
+        { w: "creatures", lvl: "b1", en: "living beings", vn: "Sinh vật", syn: "animals", ipa: "/ˈkriː.tʃəz/" },
+        { w: "inconspicuous", lvl: "c1", en: "not easily noticed", vn: "Không dễ thấy", syn: "unobtrusive", ipa: "/ˌɪn.kənˈspɪk.ju.əs/" },
+        { w: "incredibly", lvl: "b2", en: "extremely", vn: "Cực kỳ", syn: "extremely, very", ipa: "/ɪnˈkred.ə.bli/" },
+        { w: "adapt", lvl: "b2", en: "adjust to new conditions", vn: "Thích nghi", syn: "adjust", ipa: "/əˈdæpt/" },
+        { w: "stones", lvl: "b1", en: "small rocks", vn: "Đá", syn: "rocks", ipa: "/stəʊnz/" },
+        { w: "disguised", lvl: "b2", en: "having appearance altered", vn: "Được cải trang", syn: "masked", ipa: "/dɪsˈɡaɪzd/" },
+        { w: "reflex", lvl: "b2", en: "automatic response", vn: "Phản xạ", syn: "instinct", ipa: "/ˈriː.fleks/" },
+        { w: "conspicuous", lvl: "b2", en: "easily seen", vn: "Dễ thấy", syn: "obvious", ipa: "/kənˈspɪk.ju.əs/" },
+        { w: "adaptable", lvl: "c1", en: "able to adjust", vn: "Có khả năng thích nghi", syn: "flexible", ipa: "/əˈdæp.tə.bəl/" },
+        { w: "mimic", lvl: "b2", en: "copy closely", vn: "Bắt chước", syn: "imitate", ipa: "/ˈmɪm.ɪk/" },
+        { w: "impersonation", lvl: "b2", en: "pretending to be another", vn: "Sự đóng giả", syn: "imitation", ipa: "/ɪmˌpɜː.sənˈeɪ.ʃən/" },
+        { w: "parasites", lvl: "b2", en: "organisms living on host", vn: "Ký sinh trùng", syn: "leeches", ipa: "/ˈpær.ə.saɪts/" },
+        { w: "predation", lvl: "b2", en: "act of preying", vn: "Sự săn mồi", syn: "hunting", ipa: "/prɪˈdeɪ.ʃən/" },
+        { w: "mimicry", lvl: "b2", en: "close external resemblance", vn: "Sự bắt chước", syn: "imitation", ipa: "/ˈmɪm.ɪ.kri/" },
+        { w: "toxic", lvl: "b2", en: "poisonous", vn: "Độc hại", syn: "poisonous", ipa: "/ˈtɒk.sɪk/" },
+        { w: "mimics", lvl: "b2", en: "organisms that imitate others", vn: "Loài bắt chước", syn: "imitators", ipa: "/ˈmɪm.ɪks/" },
+        { w: "imitation", lvl: "b2", en: "copy of something", vn: "Sự bắt chước", syn: "copy", ipa: "/ˌɪm.ɪˈteɪ.ʃən/" },
+        { w: "natural selection", lvl: "b2", en: "process where organisms better adapted survive", vn: "Chọn lọc tự nhiên", syn: "evolution", ipa: "phrase" },
+        { w: "relatively", lvl: "b2", en: "to a fairly large degree compared with other things", vn: "Tương đối", syn: "comparatively, fairly", ipa: "/ˈrel.ə.tɪv.li/" },
+        { w: "cuttlefish", lvl: "b2", en: "marine mollusk that can change color", vn: "Mực nang", syn: "cephalopod", ipa: "/ˈkʌt.əl.fɪʃ/" },
+        { w: "stump", lvl: "b2", en: "the bottom part of a tree left after the rest has been cut", vn: "Gốc cây", syn: "tree stump, stub", ipa: "/stʌmp/" },
+        { w: "persuasive", lvl: "b2", en: "good at convincing others", vn: "Thuyết phục", syn: "compelling, influential", ipa: "/pəˈsweɪ.sɪv/" },
+        { w: "costume", lvl: "b2", en: "a set of clothes worn for a particular activity", vn: "Trang phục", syn: "outfit, attire", ipa: "/ˈkɒs.tjuːm/" },
+        { w: "hatchling", lvl: "b2", en: "a young animal that has recently emerged from an egg", vn: "Con non mới nở", syn: "chick, newborn", ipa: "/ˈhætʃ.lɪŋ/" },
+        { w: "backdrop", lvl: "b2", en: "the background or setting", vn: "Phông nền, bối cảnh", syn: "background, scenery", ipa: "/ˈbæk.drɒp/" },
+        { w: "instantly", lvl: "b2", en: "immediately, without any delay", vn: "Ngay lập tức", syn: "immediately, directly", ipa: "/ˈɪn.stənt.li/" },
+        { w: "pattern", lvl: "b2", en: "a repeated decorative design", vn: "Hoa văn, mẫu", syn: "design, motif", ipa: "/ˈpæt.ən/" },
+        { w: "cells", lvl: "b2", en: "smallest structural units of living organisms", vn: "Tế bào", syn: "units, corpuscles", ipa: "/selz/" },
+        { w: "muscles", lvl: "b2", en: "body tissues that produce movement", vn: "Cơ bắp", syn: "tissues, sinews", ipa: "/ˈmʌs.əlz/" },
+        { w: "reefs", lvl: "b2", en: "ridges of rock, coral, or sand at or near water surface", vn: "Rạn san hô", syn: "shoals, ridges", ipa: "/riːfs/" },
+        { w: "dweller", lvl: "b2", en: "a person or animal that lives in a particular place", vn: "Cư dân, sinh vật sống", syn: "inhabitant, resident", ipa: "/ˈdwel.ər/" },
+        { w: "blend into", lvl: "b2", en: "to look similar to surroundings", vn: "Hòa vào, hòa lẫn", syn: "merge with, assimilate", ipa: "phrase" },
+        { w: "alters", lvl: "b2", en: "changes or modifies", vn: "Thay đổi", syn: "modifies, adjusts", ipa: "/ˈɔːl.təz/" },
+        { w: "fangblenny", lvl: "b2", en: "a type of small fish with fang-like teeth", vn: "Cá răng nanh", syn: "blenny species", ipa: "/ˈfæŋ.blen.i/" },
+        { w: "darts out", lvl: "b2", en: "moves suddenly and quickly", vn: "Phóng ra nhanh", syn: "dashes out, bolts", ipa: "phrase" },
+        { w: "nip", lvl: "b1", en: "to give a small bite or pinch", vn: "Cắn nhẹ, kẹp", syn: "bite, pinch", ipa: "/nɪp/" },
+        { w: "unsuspecting", lvl: "b2", en: "not aware of possible danger", vn: "Không nghi ngờ", syn: "trusting, naive", ipa: "/ˌʌn.səˈspek.tɪŋ/" },
+        { w: "defence", lvl: "b2", en: "protection from harm", vn: "Sự phòng vệ", syn: "protection, shielding", ipa: "/dɪˈfens/" },
+        { w: "bandings", lvl: "b2", en: "stripes or bands of color", vn: "Các dải màu", syn: "stripes, streaks", ipa: "/ˈbæn.dɪŋz/" },
+        { w: "encounters", lvl: "b2", en: "meets unexpectedly", vn: "Bắt gặp, chạm trán", syn: "meets, runs into", ipa: "/ɪnˈkaʊn.təz/" },
+        { w: "edible", lvl: "b2", en: "safe to eat", vn: "Có thể ăn được", syn: "consumable, palatable", ipa: "/ˈed.ə.bəl/" },
+        { w: "resembling", lvl: "b2", en: "looking like or similar to", vn: "Giống với", syn: "similar to, like", ipa: "/rɪˈzem.blɪŋ/" },
+        { w: "abdomen", lvl: "b2", en: "the part of the body containing digestive organs", vn: "Bụng", syn: "belly, stomach", ipa: "/ˈæb.də.mən/" },
+        { w: "confronted", lvl: "b2", en: "faced with something hostile", vn: "Đối mặt", syn: "faced, encountered", ipa: "/kənˈfrʌn.tɪd/" },
+        { w: "startled", lvl: "b2", en: "suddenly surprised or frightened", vn: "Giật mình", syn: "shocked, alarmed", ipa: "/ˈstɑː.təld/" },
+        { w: "chameleon gecko", lvl: "b2", en: "a lizard that can change color", vn: "Tắc kè hoa", syn: "color-changing lizard", ipa: "phrase" },
+        { w: "wriggle around", lvl: "b2", en: "twist and turn movements", vn: "Quằn quại, ngoe nguẩy", syn: "squirm, twist", ipa: "phrase" },
+        { w: "rub against", lvl: "b2", en: "to press and move against a surface", vn: "Cọ xát vào", syn: "scratch against, chafe", ipa: "phrase" },
+        { w: "squeaks", lvl: "b2", en: "makes a short, high-pitched sound", vn: "Kêu chít chít", syn: "peeps, shrills", ipa: "/skwiːks/" },
+        { w: "absorbed", lvl: "b2", en: "fully engaged or fascinated", vn: "Hấp dẫn hoàn toàn, mải mê", syn: "engrossed, immersed", ipa: "/əbˈzɔːbd/" },
+        { w: "sneak away", lvl: "b2", en: "leave quietly and secretly", vn: "Lén lút rời đi", syn: "slip away, escape", ipa: "phrase" },
+        { w: "elaborate", lvl: "b2", en: "involving many careful details", vn: "Tỉ mỉ, công phu", syn: "complex, intricate", ipa: "/iˈlæb.ə.rət/" },
+        { w: "precise", lvl: "c1", en: "exact and accurate", vn: "Chính xác", syn: "exact, meticulous", ipa: "/prɪˈsaɪs/" },
+        { w: "adopting a pose", lvl: "b2", en: "taking a particular position", vn: "Tạo dáng", syn: "striking a posture", ipa: "phrase" },
+        { w: "tawny frogmouth", lvl: "b2", en: "an Australian bird that resembles an owl", vn: "Cú mõm ếch nâu", syn: "frogmouth bird", ipa: "phrase" },
+        { w: "harlequin snake eel", lvl: "c1", en: "a striped marine eel", vn: "Lươn rắn harlequin", syn: "patterned eel", ipa: "phrase" },
+        { w: "sea krait", lvl: "b2", en: "a venomous sea snake", vn: "Rắn biển", syn: "sea snake", ipa: "phrase" },
+        { w: "hawk moth caterpillar", lvl: "b2", en: "larva of hawk moth, often with snake-eye mimicry", vn: "Sâu bướm diều hâu", syn: "sphingid larva", ipa: "phrase" },
+        { w: "hesitate", lvl: "b2", en: "pause before acting", vn: "Do dự, ngập ngừng", syn: "waver, delay", ipa: "/ˈhez.ɪ.teɪt/" },
+        { w: "land", lvl: "b1", en: "to come down onto the ground", vn: "Đậu xuống, hạ cánh", syn: "alight, settle", ipa: "/lænd/" }
+    ];
+
+    const tbodyVocab = document.getElementById("vocab-table-body");
+    tbodyVocab.innerHTML = vocabulary.map(item =>
+        `<tr><td><b style="color:var(--${item.lvl}-color)">${item.w}</b><span class="level-badge" style="background:var(--${item.lvl}-color)">${item.lvl.toUpperCase()}</span></td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b></td><td>${item.syn}</td></tr>`
+    ).join('');
+
+    let activeTooltip = null, hideTimeout = null;
+    function getTooltipContent(wordKey) {
+        const e = vocabulary.find(v => v.w.toLowerCase() === wordKey.toLowerCase());
+        return e
+            ? `<b>${e.w} (${e.lvl.toUpperCase()})</b><i>${e.ipa}</i><br>🇬🇧 ${e.en}<br>🇻🇳 ${e.vn}<div class="synonym">🔁 Synonyms: ${e.syn}</div>${e.context ? `<div class="context-note">📌 Example: ${e.context}</div>` : ''}`
+            : `<b>${wordKey}</b>Meaning: (not found)`;
+    }
+    function showTooltip(e) {
+        const target = e.currentTarget, word = target.dataset.word;
+        if (!word || hlMenu.style.display === 'block') return;
+        clearTimeout(hideTimeout);
+        if (activeTooltip) activeTooltip.remove();
+        const div = document.createElement('div');
+        div.className = 'dynamic-tooltip';
+        div.innerHTML = getTooltipContent(word);
+        document.body.appendChild(div);
+        const r = target.getBoundingClientRect(), t = div.getBoundingClientRect();
+        let top = r.top - t.height - 10, left = r.left + r.width / 2 - t.width / 2;
+        if (top < 10) top = r.bottom + 10;
+        left = Math.max(10, Math.min(left, innerWidth - t.width - 10));
+        div.style.top = top + 'px'; div.style.left = left + 'px';
+        activeTooltip = div;
+    }
+    function hideTooltip() {
+        clearTimeout(hideTimeout);
+        hideTimeout = setTimeout(() => { if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; } }, 120);
+    }
+    document.querySelectorAll('.v').forEach(el => {
+        el.addEventListener('mouseenter', showTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+        el.addEventListener('click', () => {
+            if (!getSelection().isCollapsed || !('speechSynthesis' in window)) return;
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(el.dataset.word);
+            u.lang = 'en-GB';
+            speechSynthesis.speak(u);
+        });
+    });
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    document.getElementById('navSubmitBtn').addEventListener('click', evaluateQuiz);
+    buildNav();
+    renderQuiz();
+</script>
+</body>
+</html>
